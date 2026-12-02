@@ -193,6 +193,9 @@ textarea:focus, input:focus, select:focus { border-color: var(--accent); backgro
   z-index: 10;
 }
 
+/* 关键：显式声明隐藏时的 display，否则上面的 display:flex 会盖掉 hidden 属性 */
+.sheet[hidden] { display: none; }
+
 .sheet-body {
   width: 100%;
   max-width: 460px;

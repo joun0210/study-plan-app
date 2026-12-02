@@ -1,5 +1,5 @@
 // 极简离线缓存：装到桌面后，断网也能打开
-const CACHE = 'study-plan-v1';
+const CACHE = 'study-plan-v2';
 const ASSETS = ['./', './index.html', './style.css', './app.js', './manifest.json', './icon.png'];
 
 self.addEventListener('install', (e) => {
