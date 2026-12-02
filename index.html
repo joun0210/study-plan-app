@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>学习计划</title>
+  <meta name="theme-color" content="#2f6fed">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div>
+        <h1>学习计划</h1>
+        <p class="date" id="today">—</p>
+      </div>
+      <button class="ghost" id="btn-menu" aria-label="更多操作">⋯</button>
+    </header>
+
+    <section class="card streak">
+      <div class="streak-main">
+        <span class="num" id="streak-num">0</span>
+        <span class="unit">天<br>连续打卡</span>
+      </div>
+      <div class="streak-side">
+        <p>本月 <strong id="month-count">0</strong> 天</p>
+        <p class="muted" id="month-rate">本月完成率 0%</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <label class="note-label" for="note">今天学了什么（可选）</label>
+      <textarea id="note" rows="2" placeholder="一句话就行，写给自己看"></textarea>
+      <button class="primary" id="btn-checkin">今日打卡</button>
+    </section>
+
+    <section class="card">
+      <h2>本月目标 <span class="muted small">最多三条，要能判断做到没做到</span></h2>
+      <div id="goals"></div>
+    </section>
+
+    <section class="card">
+      <h2>任务清单</h2>
+      <div class="add-row">
+        <input id="task-input" type="text" placeholder="加一条任务" maxlength="60">
+        <select id="task-priority">
+          <option value="高">高</option>
+          <option value="中" selected>中</option>
+          <option value="低">低</option>
+        </select>
+        <button id="btn-add" class="primary small-btn">添加</button>
+      </div>
+      <ul id="task-list" class="task-list"></ul>
+      <p class="muted small" id="task-empty">还没有任务</p>
+    </section>
+
+    <footer class="foot">
+      <p class="muted small">数据只存在这台设备上，不会上传任何服务器</p>
+    </footer>
+  </main>
+
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet-body">
+      <h3>更多操作</h3>
+      <button class="sheet-btn" id="btn-export">导出数据（备份成 JSON）</button>
+      <button class="sheet-btn" id="btn-import">导入数据</button>
+      <input type="file" id="file-import" accept="application/json" hidden>
+      <button class="sheet-btn danger" id="btn-reset">清空全部数据</button>
+      <button class="sheet-btn ghost-btn" id="btn-close">关闭</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
